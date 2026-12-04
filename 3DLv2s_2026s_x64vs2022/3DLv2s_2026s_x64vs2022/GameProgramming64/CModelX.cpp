@@ -267,6 +267,12 @@ CMesh::~CMesh() {
 	SAFE_DELETE_ARRAY(mpVertexIndex);
 	SAFE_DELETE_ARRAY(mpNormal);
 	SAFE_DELETE_ARRAY(mpMaterialIndex);
+	//スキンウェイトの削除
+	for (size_t i = 0; i < mSkinWeights.size(); i++)
+	{
+		delete mSkinWeights[i];
+	}
+
 }
 
 /*
@@ -355,7 +361,15 @@ void CMesh::Init(CModelX* model) {
 			}
 			model->GetToken();	// } //End of MeshMaterialList
 		} //End of MeshMaterialList
-
+		//SkinWeightsのとき
+		else if (strcmp(model->Token(), "SkinWeights") == 0) {
+			//CSkinWeightsクラスのインスタンスを作成し、配列に追加
+			mSkinWeights.push_back(new CSkinWeights(model));
+		}
+		else {
+			//以外のノードは読み飛ばし
+			model->SkipNode();
+		}
 	}
 	//デバッグバージョンのみ有効
 #ifdef _DEBUG
@@ -370,6 +384,13 @@ void CMesh::Init(CModelX* model) {
 	printf("NormalNum:%d\n", mNormalNum);
 	for(int i = 0; i < mNormalNum; i ++) {
 		printf("%10f %10f %10f\n", mpNormal[i].X(), mpNormal[i].Y(), mpNormal[i].Z());
+	}
+	for (size_t i = 0; i < mSkinWeights.size(); i++) {
+		printf("SkinWeights %s\n", mSkinWeights[i]->mpFrameName);
+		for (int j = 0; j < mSkinWeights[i]->mIndexNum; j++) {
+			printf("%d %f\n", mSkinWeights[i]->mpIndex[j], mSkinWeights[i]->mpWeight[j]);
+		}
+		mSkinWeights[i]->mOffset.Print();
 	}
 #endif
 }
@@ -418,4 +439,49 @@ void CModelX::Render() {
 	for (size_t i = 0; i < mFrame.size(); i++) {
 		mFrame[i]->Render();
 	}
+}
+
+CSkinWeights::~CSkinWeights()
+{
+	SAFE_DELETE_ARRAY(mpFrameName);
+	SAFE_DELETE_ARRAY(mpIndex);
+	SAFE_DELETE_ARRAY(mpWeight);
+}
+
+/*
+CSkinWeights
+スキンウェイトの読み込み
+*/
+CSkinWeights::CSkinWeights(CModelX *model)
+	: mpFrameName(nullptr)
+	, mFrameIndex(0)
+	, mIndexNum(0)
+	, mpIndex(nullptr)
+	, mpWeight(nullptr)
+{
+	model->GetToken();	// {
+	model->GetToken();	// FrameName
+	//フレーム名エリア確保、設定
+	mpFrameName = new char[strlen(model->Token()) + 1];
+	strcpy(mpFrameName, model->Token());
+
+	//頂点番号数取得
+	mIndexNum = atoi(model->GetToken());
+	//頂点番号数が0を超える
+	if (mIndexNum > 0) {
+		//頂点番号と頂点ウェイトのエリア確保
+		mpIndex = new int[mIndexNum];
+		mpWeight = new float[mIndexNum];
+		//頂点番号取得
+		for (int i = 0; i < mIndexNum; i++)
+			mpIndex[i] = atoi(model->GetToken());
+		//頂点ウェイト取得
+		for (int i = 0; i < mIndexNum; i++)
+			mpWeight[i] = atof(model->GetToken());
+	}
+	//オフセット行列取得
+	for (int i = 0; i < 16; i++) {
+		mOffset.M()[i] = atof(model->GetToken());
+	}
+	model->GetToken();	// }
 }

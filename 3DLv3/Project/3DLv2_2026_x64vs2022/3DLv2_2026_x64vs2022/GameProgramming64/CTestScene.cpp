@@ -11,9 +11,31 @@ CTestScene::CTestScene() : CSceneBase(EScene::eTest)
 
 }
 
+//背景モデルデータの指定
+#define MODEL_BACKGROUND  "res\\Classroom\\Classroom1.obj", "res\\Classroom\\Classroom.mtl"
+
+class CBackground : public CCharacter3
+{
+public:
+	void Load() {
+		mBackGround.Load(MODEL_BACKGROUND);
+		mpModel = &mBackGround;
+		Scale(CVector(3.0f, 3.0f, 3.0f));
+		Position(CVector(-15.0f, -1.0f, 10.0f));
+		mColliderMesh.Set(nullptr, &mMatrix, &mBackGround);
+		CTransform::Update();
+	}
+private:
+	CModel mBackGround;	//背景モデル
+	CColliderMesh mColliderMesh; //メッシュコライダ
+};
+
+CBackground sBackGround; //背景モデルのインスタンス
+
 void CTestScene::Load()
 {
 
+	/*
 	//床
 	CCharacter3* floor = new CCube();
 	floor->Position(CVector(0.0f, -1.0f, 0.0f));
@@ -49,6 +71,10 @@ void CTestScene::Load()
 	stair2->Position(CVector(15.0f, 5.0f, -30.0f));
 	stair2->Scale(CVector(20.0f, 2.0f, 7.0f));
 	stair2->Rotation(CVector(0.0f, 0.0f, -36.0f));
+	*/
+
+	sBackGround.Load();
+
 
 	mPlayer.Load(MODEL_FILE);
 	CXCharacter* xchar = new CXPlayer();
@@ -73,5 +99,4 @@ void CTestScene::Update()
 	CTaskManager::Instance()->Collision();
 	//全キャラクタの描画
 	CTaskManager::Instance()->Render();
-
 }

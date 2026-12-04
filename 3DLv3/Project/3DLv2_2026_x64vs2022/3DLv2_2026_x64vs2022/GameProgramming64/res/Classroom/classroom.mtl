@@ -1,0 +1,69 @@
+# Blender MTL File: 'None'
+# Material Count: 6
+
+newmtl material_0
+Ns 40.383830
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd Classroom\textures\material_0_baseColor.png
+
+newmtl mtl_env_set10001_main000_000_desk00
+Ns 40.383830
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd Classroom\textures\mtl_env_set10001_main000_000_desk00_baseColor.png
+
+newmtl mtl_env_set10001_main000_000_wall00
+Ns 40.383830
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd Classroom\textures\mtl_env_set10001_main000_000_wall00_baseColor.png
+
+newmtl mtl_env_set10001_main000_112_base00
+Ns 40.383830
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd Classroom\textures\mtl_env_set10001_main000_112_base00_baseColor.png
+
+newmtl mtl_env_set10001_main000_112_base00_lm00
+Ns 40.383830
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd Classroom\textures\mtl_env_set10001_main000_112_base00_baseColor.png
+
+newmtl mtl_env_set10001_main000_112_glass00
+Ns 40.383830
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd Classroom\textures\mtl_env_set10001_main000_112_glass00_baseColor.png
+map_d Classroom\textures\mtl_env_set10001_main000_112_glass00_baseColor.png

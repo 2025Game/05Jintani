@@ -1,7 +1,8 @@
 #include "CPlayerWalk.h"
 
+#define MULTIVALUE 10
 //ˆÚ“®‘¬“x
-#define VELOCITY 0.1f
+#define VELOCITY 0.1f * MULTIVALUE
 //‰ñ“]‘¬“x
 #define ROTATIONSPEED 2.0f
 

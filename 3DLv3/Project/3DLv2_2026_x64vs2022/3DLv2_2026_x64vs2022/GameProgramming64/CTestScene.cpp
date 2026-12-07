@@ -82,7 +82,7 @@ void CTestScene::Load()
 	xchar->Init(&mPlayer);
 	
 	//ƒJƒƒ‰ˆÊ’u‚ÌÝ’è
-	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -7.0f));
+	CCamera::Instance()->Scale(CVector(0.0f, 10.0f, -70.0f));
 }
 
 void CTestScene::Update()

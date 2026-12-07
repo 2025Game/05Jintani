@@ -6,6 +6,8 @@
 //ラジアンを度数に変換するための定数
 const float RAD_TO_DEG = 180.0f / (float)M_PI;
 
+#define MULTIVALUE 10
+
 // 重力加速度
 void CXPlayer::Update()
 {
@@ -36,7 +38,7 @@ void CXPlayer::Update()
 	}
 
 	//GRAVITYの大きさだけ、下方向へ移動させる
-//	mPosition = mPosition + GRAVITY;
+	mPosition = mPosition + GRAVITY * MULTIVALUE;
 
 	//親クラスの更新
 	CXCharacter::Update();
@@ -53,14 +55,14 @@ void CXPlayer::Update()
 			{
 				mCameraMode = false;
 				//カメラの位置をプレイヤーの位置から、少し上にする
-				CCamera::Instance()->Position(CVector(0.0f, 4.0f, 0.0f));
+				CCamera::Instance()->Position(CVector(0.0f, 4.0f, 0.0f) * MULTIVALUE);
 			}
 			//1人称
 			else if (mCameraMode == false)
 			{
 				mCameraMode = true;
 				//１人称のポジション
-				CCamera::Instance()->Position(CVector(0.0f, 2.0f, 8.0f));
+				CCamera::Instance()->Position(CVector(0.0f, 2.0f, 8.0f)* MULTIVALUE);
 			}
 			mClick = true;
 		}
@@ -88,9 +90,9 @@ CXPlayer::CXPlayer()
 	: mColliderCapsule(this, &mMatrix, CVector(0.0f, 3.5f, 0.0f), CVector(0.0f, 0.0f, 0.0f), 0.5f)
 {
 	//スポーン位置
-	mPosition = CVector(-20.0f, 5.0f, 10.0f);
+	mPosition = CVector(-20.0f, 10.0f, 10.0f);
 
-	float mult = 10.0f; //背景モデルの大きさを調整する倍率	
+	float mult = MULTIVALUE; //背景モデルの大きさを調整する倍率	
 	mScale = CVector(mult, mult, mult);
 
 	//待機状態の作成

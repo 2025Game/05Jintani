@@ -96,7 +96,7 @@ void CTestScene::Update()
 	//カメラの更新
 	CCamera::Instance()->Update();
 	//衝突処理の呼び出し
-//	CTaskManager::Instance()->Collision();
+	CTaskManager::Instance()->Collision();
 	//全キャラクタの描画
 	CTaskManager::Instance()->Render();
 }

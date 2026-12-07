@@ -12,8 +12,13 @@ void CTreeManager::Add(CTree* add)
 	Add(&mRoot, add);
 }
 
+#include <stdio.h>
+
 void CTreeManager::Add(CTree* parent, CTree* add)
 {
+#ifdef _DEBUG
+	printf("%d\n", add->mPriority);
+#endif
 	//—Dæ“x“¯‚¶@¶‚Ö’Ç‰Á
 	if (add->mPriority == parent->mPriority)
 	{

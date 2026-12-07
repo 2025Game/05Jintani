@@ -61,6 +61,7 @@
     <ClCompile Include="CTestScene.cpp" />
     <ClCompile Include="CTexture.cpp" />
     <ClCompile Include="CTransform.cpp" />
+    <ClCompile Include="CTreeManager.cpp" />
     <ClCompile Include="CTriangle.cpp" />
     <ClCompile Include="CUi.cpp" />
     <ClCompile Include="CVector.cpp" />
@@ -115,6 +116,8 @@
     <ClInclude Include="CTestScene.h" />
     <ClInclude Include="CTexture.h" />
     <ClInclude Include="CTransform.h" />
+    <ClInclude Include="CTree.h" />
+    <ClInclude Include="CTreeManager.h" />
     <ClInclude Include="CTriangle.h" />
     <ClInclude Include="CUi.h" />
     <ClInclude Include="CVector.h" />

@@ -1,5 +1,6 @@
 #ifndef CTASK_H
 #define CTASK_H
+#include "CTree.h"
 class CTaskManager;
 class CCollisionManager;
 
@@ -7,7 +8,8 @@ class CCollisionManager;
 タスククラス
 タスクリストの要素
 */
-class CTask {
+class CTask : public CTree
+{
 	friend CTaskManager;
 	friend CCollisionManager;
 public:

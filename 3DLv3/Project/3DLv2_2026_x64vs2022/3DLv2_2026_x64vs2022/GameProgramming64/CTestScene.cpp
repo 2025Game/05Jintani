@@ -12,7 +12,7 @@ CTestScene::CTestScene() : CSceneBase(EScene::eTest)
 }
 
 //背景モデルデータの指定
-#define MODEL_BACKGROUND  "res\\Classroom\\Classroom1.obj", "res\\Classroom\\Classroom.mtl"
+#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.obj", "res\\Classroom\\Classroom.mtl"
 
 class CBackground : public CCharacter3
 {
@@ -96,7 +96,7 @@ void CTestScene::Update()
 	//カメラの更新
 	CCamera::Instance()->Update();
 	//衝突処理の呼び出し
-	CTaskManager::Instance()->Collision();
+//	CTaskManager::Instance()->Collision();
 	//全キャラクタの描画
 	CTaskManager::Instance()->Render();
 }

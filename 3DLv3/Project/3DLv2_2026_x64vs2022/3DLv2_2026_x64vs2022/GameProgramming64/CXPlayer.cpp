@@ -36,7 +36,7 @@ void CXPlayer::Update()
 	}
 
 	//GRAVITYの大きさだけ、下方向へ移動させる
-	mPosition = mPosition + GRAVITY;
+//	mPosition = mPosition + GRAVITY;
 
 	//親クラスの更新
 	CXCharacter::Update();

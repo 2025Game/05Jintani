@@ -18,7 +18,7 @@ public:
 
 	//デフォルトコンストラクタ
 	CTask()
-		: mpNext(nullptr), mpPrev(nullptr), mPriority(0), mEnabled(true) {}
+		: mpNext(nullptr), mpPrev(nullptr)/*, mPriority(0)*/, mEnabled(true) { }
 	//デストラクタ virtualにしないと子クラスのデストラクタが呼ばれない
 	virtual ~CTask() {}
 	//更新
@@ -26,7 +26,7 @@ public:
 	//描画
 	virtual void Render() {}
 protected:
-	int mPriority;	//優先度
+	//int mPriority;	//優先度
 	bool mEnabled;	//有効フラグ
 private:
 	CTask* mpNext;//次のポインタ

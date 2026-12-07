@@ -20,10 +20,11 @@ public:
 	void Load() {
 		mBackGround.Load(MODEL_BACKGROUND);
 		mpModel = &mBackGround;
-		Scale(CVector(3.0f, 3.0f, 3.0f));
+		float mult = 30.0f; //”wŒiƒ‚ƒfƒ‹‚Ì‘å‚«‚³‚ğ’²®‚·‚é”{—¦	
+		Scale(CVector(mult , mult, mult));
 		Position(CVector(-15.0f, -1.0f, 10.0f));
-		mColliderMesh.Set(nullptr, &mMatrix, &mBackGround);
 		CTransform::Update();
+		mColliderMesh.Set(nullptr, &mMatrix, &mBackGround);
 	}
 private:
 	CModel mBackGround;	//”wŒiƒ‚ƒfƒ‹

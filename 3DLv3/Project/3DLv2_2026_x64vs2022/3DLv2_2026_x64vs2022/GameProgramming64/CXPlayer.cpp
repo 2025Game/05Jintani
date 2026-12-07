@@ -90,6 +90,9 @@ CXPlayer::CXPlayer()
 	//スポーン位置
 	mPosition = CVector(-20.0f, 5.0f, 10.0f);
 
+	float mult = 10.0f; //背景モデルの大きさを調整する倍率	
+	mScale = CVector(mult, mult, mult);
+
 	//待機状態の作成
 	mpIdle = std::make_unique<CPlayerIdle>();
 	//最初は待機状態

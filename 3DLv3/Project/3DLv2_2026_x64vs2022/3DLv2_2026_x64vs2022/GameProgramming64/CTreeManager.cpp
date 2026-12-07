@@ -17,7 +17,7 @@ void CTreeManager::Add(CTree* add)
 void CTreeManager::Add(CTree* parent, CTree* add)
 {
 #ifdef _DEBUG
-	printf("%d\n", add->mPriority);
+//	printf("%d\n", add->mPriority);
 #endif
 	//—Dæ“x“¯‚¶@¶‚Ö’Ç‰Á
 	if (add->mPriority == parent->mPriority)

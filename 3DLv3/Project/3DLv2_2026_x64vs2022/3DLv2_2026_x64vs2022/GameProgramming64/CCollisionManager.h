@@ -6,7 +6,7 @@
 #include "CCollider.h"
 
 //Õ“Ëˆ—”ÍˆÍ‚æ‚è—£‚ê‚Ä‚¢‚éƒRƒ‰ƒCƒ_‚ÍÕ“Ëˆ—‚µ‚È‚¢
-#define COLLISIONRANGE 50
+#define COLLISIONRANGE 3.0f
 
 class CCollisionManager : public CTreeManager
 {

@@ -1,8 +1,8 @@
 #include "CPlayerJump.h"
 
-#define GRAVITY CVector(0.0f, -0.0312f, 0.0f) * 5 // 重力加速度
-#define JUMP_V CVector(0.0f, 0.6f, 0.0f) * 5 // ジャンプ初速
-#define VELOCITY 0.1f * 10 //移動速度
+#define GRAVITY CVector(0.0f, -0.0312f, 0.0f) // 重力加速度
+#define JUMP_V CVector(0.0f, 0.6f, 0.0f) // ジャンプ初速
+#define VELOCITY 0.1f //移動速度
 
 void CPlayerJump::Start(CXCharacter* parent)
 {

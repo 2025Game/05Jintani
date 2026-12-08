@@ -20,8 +20,8 @@ public:
 	void Load() {
 		mBackGround.Load(MODEL_BACKGROUND);
 		mpModel = &mBackGround;
-		float mult = 30.0f; //”wŒiƒ‚ƒfƒ‹‚Ì‘å‚«‚³‚ð’²®‚·‚é”{—¦	
-		Scale(CVector(mult , mult, mult));
+		float mult = 1.0f; //”wŒiƒ‚ƒfƒ‹‚Ì‘å‚«‚³‚ð’²®‚·‚é”{—¦	
+		Scale(CVector(3.0f, 3.0f, 3.0f));
 		Position(CVector(-15.0f, -1.0f, 10.0f));
 		CTransform::Update();
 		mColliderMesh.Set(nullptr, &mMatrix, &mBackGround);
@@ -82,7 +82,7 @@ void CTestScene::Load()
 	xchar->Init(&mPlayer);
 	
 	//ƒJƒƒ‰ˆÊ’u‚ÌÝ’è
-	CCamera::Instance()->Scale(CVector(0.0f, 10.0f, -70.0f));
+	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -7.0f));
 }
 
 void CTestScene::Update()

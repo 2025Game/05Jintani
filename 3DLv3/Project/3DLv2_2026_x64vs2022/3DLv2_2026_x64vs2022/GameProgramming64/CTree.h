@@ -11,7 +11,7 @@ public:
 		: mpParentNode(nullptr)
 		, mpLeft(nullptr)
 		, mpRight(nullptr)
-		, mPriority(0)
+		, mPriority(0.0f)
 		, mEnabled(true)
 	{}
 
@@ -25,5 +25,5 @@ protected:
 	CTree* mpParentNode; //親ノード
 	CTree* mpLeft; //左ノード
 	CTree* mpRight; //右ノード
-	int mPriority; //優先度（基準値）
+	float mPriority; //優先度（基準値）
 };

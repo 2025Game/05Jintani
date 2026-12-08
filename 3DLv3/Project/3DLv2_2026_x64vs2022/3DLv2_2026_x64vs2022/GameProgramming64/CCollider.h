@@ -15,7 +15,7 @@ public:
 	virtual void ChangePriority();
 
 	//優先度の変更
-	void ChangePriority(int priority);
+	void ChangePriority(float priority);
 
 	//CollisionTriangleSphere(三角コライダ, 球コライダ, 調整値)
 	//retrun:true（衝突している）false(衝突していない)

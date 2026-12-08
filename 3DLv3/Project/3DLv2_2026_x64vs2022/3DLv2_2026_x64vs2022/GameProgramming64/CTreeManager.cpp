@@ -3,7 +3,7 @@
 
 CTreeManager::CTreeManager()
 {
-	mRoot.mPriority = -1;
+	mRoot.mPriority = -1.0f;
 }
 
 void CTreeManager::Add(CTree* add)

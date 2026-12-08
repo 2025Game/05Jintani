@@ -313,10 +313,10 @@ void CCollider::ChangePriority()
 	//自分の座標×親の変換行列を掛けてワールド座標を求める
 	CVector pos = mPosition * *mpMatrix;
 	//ベクトルの長さが優先度
-	CCollider::ChangePriority((int)pos.Length());
+	CCollider::ChangePriority(pos.Length());
 }
 
-void CCollider::ChangePriority(int priority)
+void CCollider::ChangePriority(float priority)
 {
 	mPriority = priority;
 	CCollisionManager::Instance()->Remove(this); //一旦削除

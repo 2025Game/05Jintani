@@ -32,7 +32,8 @@ const std::vector<CTriangle>& CModel::Triangles() const
 
 void CModel::Render(const CMatrix& m)
 {
-	mShader.Render330(this, &m, 1);
+//	mShader.Render330(this, &m, 1);
+	mShader.Render(this, &m, 1);
 	return;
 
 	//行列の退避
@@ -100,7 +101,7 @@ void CModel::Load(const char* obj, const char* mtl) {
 	}
 
 	//マテリアルインデックス
-	size_t idx = 0;
+	int idx = 0;
 
 	//ファイルから1行入力
 	//fgets(入力エリア,エリアサイズ,ファイルポインタ)
@@ -122,26 +123,26 @@ void CModel::Load(const char* obj, const char* mtl) {
 		}
 		//先頭がKdの時、Diffuseを設定する
 		else if (strcmp(str[0], "Kd") == 0) {
-			mMaterial[idx]->Diffuse()[0] = (float)atof(str[1]);
-			mMaterial[idx]->Diffuse()[1] = (float)atof(str[2]);
-			mMaterial[idx]->Diffuse()[2] = (float)atof(str[3]);
+			mMaterial[idx]->Diffuse()[0] = atof(str[1]);
+			mMaterial[idx]->Diffuse()[1] = atof(str[2]);
+			mMaterial[idx]->Diffuse()[2] = atof(str[3]);
 		}
 		//先頭がdの時、α値を設定する
 		else if (strcmp(str[0], "d") == 0) {
-			mMaterial[idx]->Diffuse()[3] = (float)atof(str[1]);
+			mMaterial[idx]->Diffuse()[3] = atof(str[1]);
 		}
 		//先頭がmap_Kdの時、テクスチャを入力する
 		else if (strcmp(str[0], "map_Kd") == 0) {
 			mMaterial[idx]->Texture()->Load(str[1]);
 		}
 		else if (strcmp(str[0], "Ns") == 0) {
-			mMaterial[idx]->Power((float)atof(str[1]));
+			mMaterial[idx]->Power(atof(str[1]));
 		}
 		else if (strcmp(str[0], "Ks") == 0) {
-			mMaterial[idx]->Specular((float)atof(str[1]), (float)atof(str[2]), (float)atof(str[3]));
+			mMaterial[idx]->Specular(atof(str[1]), atof(str[2]), atof(str[3]));
 		}
 		else if (strcmp(str[0], "Ke") == 0) {
-			mMaterial[idx]->Emissive((float)atof(str[1]), (float)atof(str[2]), (float)atof(str[3]));
+			mMaterial[idx]->Emissive(atof(str[1]), atof(str[2]), atof(str[3]));
 		}
 
 	}
@@ -174,18 +175,18 @@ void CModel::Load(const char* obj, const char* mtl) {
 		if (strcmp(str[0], "v") == 0) {
 			//可変長配列vertexに追加
 			//atof(文字列)　文字列からfloat型の値を返す
-			vertex.push_back(CVector((float)atof(str[1]), (float)atof(str[2]), (float)atof(str[3])));
+			vertex.push_back(CVector(atof(str[1]), atof(str[2]), atof(str[3])));
 		}
 		else if (strcmp(str[0], "vn") == 0) {
 			//可変長配列vertexに追加
 			//atof(文字列)　文字列からfloat型の値を返す
-			normal.push_back(CVector((float)atof(str[1]), (float)atof(str[2]), (float)atof(str[3])));
+			normal.push_back(CVector(atof(str[1]), atof(str[2]), atof(str[3])));
 		}
 		//先頭がvtの時、uvに追加する
 		else if (strcmp(str[0], "vt") == 0) {
 			//可変長配列uvに追加
 			//atof(文字列)　文字列からfloat型の値を返す
-			uv.push_back(CVector((float)atof(str[1]), (float)atof(str[2]), 0.0));
+			uv.push_back(CVector(atof(str[1]), atof(str[2]), 0.0));
 		}
 		//先頭がfの時、三角形を作成して追加する
 		else if (strcmp(str[0], "f") == 0) {
@@ -202,7 +203,7 @@ void CModel::Load(const char* obj, const char* mtl) {
 				t.Vertex(vertex[v[0] - 1], vertex[v[1] - 1], vertex[v[2] - 1]);
 				t.Normal(normal[n[0] - 1], normal[n[1] - 1], normal[n[2] - 1]);
 				//マテリアル番号の設定
-				t.MaterialIdx((int)idx);
+				t.MaterialIdx(idx);
 				//可変長配列mTrianglesに三角形を追加
 				mTriangles.push_back(t);
 			}
@@ -220,7 +221,7 @@ void CModel::Load(const char* obj, const char* mtl) {
 				//テクスチャマッピングの設定
 				t.UV(uv[u[0] - 1], uv[u[1] - 1], uv[u[2] - 1]);
 				//マテリアル番号の設定
-				t.MaterialIdx((int)idx);
+				t.MaterialIdx(idx);
 				//可変長配列mTrianglesに三角形を追加
 				mTriangles.push_back(t);
 			}
@@ -242,8 +243,9 @@ void CModel::Load(const char* obj, const char* mtl) {
 	fclose(fp);
 	CreateVertexBuffer();
 	//mShader.Load("res\\skinmesh.vert", "res\\skinmesh.frag");
-	mShader.Load("res\\shadow330.vert", "res\\shadow330.frag");
+	//mShader.Load("res\\shadow330.vert", "res\\shadow330.frag");
 //	mpShader = std::make_unique<CShadowShader>();
+	mShader.Load();
 }
 
 //描画

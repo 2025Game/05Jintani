@@ -207,6 +207,9 @@
     <ClCompile Include="CSkinMeshShader.cpp">
       <Filter>ソース ファイル\BaseSystem\Model</Filter>
     </ClCompile>
+    <ClCompile Include="CActionCamera.cpp">
+      <Filter>ソース ファイル\BaseSystem\Object</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -382,6 +385,9 @@
     </ClInclude>
     <ClInclude Include="CSkinMeshShader.h">
       <Filter>ソース ファイル\BaseSystem\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="CActionCamera.h">
+      <Filter>ソース ファイル\BaseSystem\Object</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

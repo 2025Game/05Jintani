@@ -74,19 +74,19 @@ CMaterial::CMaterial(CModelX* model)
 		model->GetToken(); // {
 	}
 
-	mDiffuse[0] = (float)atof(model->GetToken());
-	mDiffuse[1] = (float)atof(model->GetToken());
-	mDiffuse[2] = (float)atof(model->GetToken());
-	mDiffuse[3] = (float)atof(model->GetToken());
+	mDiffuse[0] = atof(model->GetToken());
+	mDiffuse[1] = atof(model->GetToken());
+	mDiffuse[2] = atof(model->GetToken());
+	mDiffuse[3] = atof(model->GetToken());
 
-	mPower = (float)atof(model->GetToken());
-	mSpecular[0] = (float)atof(model->GetToken());
-	mSpecular[1] = (float)atof(model->GetToken());
-	mSpecular[2] = (float)atof(model->GetToken());
+	mPower = atof(model->GetToken());
+	mSpecular[0] = atof(model->GetToken());
+	mSpecular[1] = atof(model->GetToken());
+	mSpecular[2] = atof(model->GetToken());
 
-	mEmissive[0] = (float)atof(model->GetToken());
-	mEmissive[1] = (float)atof(model->GetToken());
-	mEmissive[2] = (float)atof(model->GetToken());
+	mEmissive[0] = atof(model->GetToken());
+	mEmissive[1] = atof(model->GetToken());
+	mEmissive[2] = atof(model->GetToken());
 
 	model->GetToken(); // TextureFilename or }
 

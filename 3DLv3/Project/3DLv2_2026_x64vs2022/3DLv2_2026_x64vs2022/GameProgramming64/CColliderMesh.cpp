@@ -28,3 +28,17 @@ void CColliderMesh::Set(CCharacter3* parent, CMatrix* matrix, CModel* model)
 		mpColliderTriangles[i].ChangePriority();
 	}
 }
+
+void CColliderMesh::Set(CCharacter3* parent, CMatrix* matrix, CMesh* model)
+{	//モデルの三角ポリゴンで三角コライダの配列作成
+	mpColliderTriangles = new
+		CColliderTriangle[model->mFaceNum];
+	for (size_t i = 0; i < model->mFaceNum; i++)
+	{	//三角コライダの設定
+		mpColliderTriangles[i].Set(parent, matrix
+			, model->mpVertex[model->mpVertexIndex[i * 3]]
+			, model->mpVertex[model->mpVertexIndex[i * 3 + 1]]
+			, model->mpVertex[model->mpVertexIndex[i * 3 + 2]]);
+		mpColliderTriangles[i].ChangePriority();
+	}
+}

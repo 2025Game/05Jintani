@@ -9,7 +9,14 @@
 void CModelX::RenderShader(CMatrix* pCombinedMatrix) 
 {
 //	mShader.Render(this, pCombinedMatrix);
-	mShader.Render(this, pCombinedMatrix);
+	for (size_t i = 0; i < mFrame.size(); i++) {
+		if (mFrame[i]->mpMesh != nullptr) {
+			//面のあるメッシュは描画する
+//			mShader.Render(this, mFrame[i]->mpMesh, pCombinedMatrix);
+			mFrame[i]->mpMesh->MeshShader().Combined() = pCombinedMatrix;
+			mShader.Render(&mFrame[i]->mpMesh->MeshShader());
+		}
+	}
 }
 
 void CModelX::AddAnimationSet(const char* file)
@@ -359,17 +366,27 @@ void CModelX::Load(const char* file) {
 	mLoaded = true; //読み込み済
 
 	//頂点バッファの作成
-	for (size_t i = 0; i < mFrame.size(); i++) {
-		if (mFrame[i]->mpMesh != nullptr) {
-			mFrame[i]->mpMesh->CreateVertexBuffer();
-		}
-	}
+	//for (size_t i = 0; i < mFrame.size(); i++) {
+	//	if (mFrame[i]->mpMesh != nullptr) {
+	//		mFrame[i]->mpMesh->CreateVertexBuffer();
+	//	}
+	//}
 	//スキンマトリックスのエリア作成
 	mpSkinningMatrix = new CMatrix[mFrame.size()];
 	//シェーダー読み込み
 	//mShader.Load("res\\skinmesh.vert", "res\\skinmesh.frag");
-	mShader.Load("res\\shadow330.vert", "res\\shadow330.frag");
+	//mShader.Load("res\\shader\\shadow330.vert", "res\\shader\\shadow330.frag");
+	//mShader.CShader::Load("res\\shader\\shadow330.vert", "res\\Shader\\PointLight\\PointLight.frag");
 	//mpShader = std::make_unique<CShadowShader>();
+	mShader.Load();
+	//頂点バッファの作成
+	for (size_t i = 0; i < mFrame.size(); i++) {
+		if (mFrame[i]->mpMesh != nullptr) {
+			mFrame[i]->mpMesh->CreateVertexBuffer();
+			mFrame[i]->mpMesh->CreateMeshShader(mFrame.size(), mpSkinningMatrix);
+//			mFrame[i]->mpMesh->MeshShader().Init(&mShader, , mpSkinningMatrix,mFrame.size());
+		}
+	}
 }
 
 char* CModelX::GetToken()
@@ -465,7 +482,7 @@ void CModelXFrame::AnimateCombined(CMatrix* parent) {
 #endif
 }
 
-size_t CModelXFrame::Index()
+int CModelXFrame::Index()
 {
 	return mIndex;
 }
@@ -531,7 +548,7 @@ CModelXFrame::CModelXFrame(CModelX* model)
 		else if (strcmp(model->mToken, "FrameTransformMatrix") == 0) {
 			model->GetToken(); // {
 			for (int i = 0; i < mTransformMatrix.Size(); i++) {
-				mTransformMatrix.M()[i] = (float)atof(model->GetToken());
+				mTransformMatrix.M()[i] = atof(model->GetToken());
 			}
 			model->GetToken(); // }
 		}
@@ -562,6 +579,89 @@ CModelXFrame::~CModelXFrame()
 	SAFE_DELETE_ARRAY(mpName);
 	if(mpMesh != nullptr)
 		delete mpMesh;
+}
+
+void CMesh::CreateMeshShader(size_t frameSize, CMatrix* skinningMatrix)
+{
+	//メッシュ毎に一回作成すればよい
+	if (mMeshShader.VertexBufferId() > 0)
+		return;
+	if (mVertexNum > 0) {
+		mMeshShader.FrameSize(frameSize);
+//		mMeshShader.SkinOffset(frameSize);// = std::make_unique<CMatrix[]>(frameSize);
+//		mMeshShader.Transform(frameSize);// = std::make_unique<CMatrix[]>(frameSize);
+		for(int i = 0; i < mSkinWeights.size(); i++)
+		{
+			int idx = mSkinWeights[i]->mFrameIndex;
+			mMeshShader.SkinOffset()[idx] = mSkinWeights[i]->mOffset;
+		}
+
+		//頂点インデックスを使わず、全ての面データを作成
+		CVertex* vec;
+		//頂点数計算
+		int myVertexNum = mFaceNum * 3;
+		//頂点数分頂点配列作成
+		vec = new CVertex[mVertexNum];
+		for (int j = 0; j < mVertexNum; j++) {
+			//頂点座標設定
+			vec[j].mPosition = mpVertex[j];
+			//テクスチャマッピング設定
+			if (mpTextureCoords != NULL) {
+				vec[j].mTextureCoords.X(mpTextureCoords[j * 2]);
+				vec[j].mTextureCoords.Y(mpTextureCoords[j * 2 + 1]);
+			}
+			vec[j].mBoneWeight[0] = 1.0f;
+		}
+		int wi = 0;
+		//スキンウェイト設定
+		for (size_t k = 0; k < mSkinWeights.size(); k++) {
+			for (int l = 0; l < mSkinWeights[k]->mIndexNum; l++) {
+				int idx = mSkinWeights[k]->mpIndex[l];
+				for (int m = 0; m < 4; m++) {
+					if (vec[idx].mBoneIndex[m] == 0) {
+						vec[idx].mBoneIndex[m] =
+							mSkinWeights[k]->mFrameIndex;
+						vec[idx].mBoneWeight[m] =
+							mSkinWeights[k]->mpWeight[l];
+						break;
+					}
+				}
+			}
+		}
+		std::vector<CVertex> vertex;
+		int k = 0;
+		//マテリアル番号の昇順に面の頂点を設定
+		for (size_t i = 0; i < mMaterial.size(); i++) {
+			int w = k;
+			for (int j = 0; j < mMaterialIndexNum; j++) {
+				if (mpMaterialIndex[j] == i) {
+					//頂点配列に設定し、法線を設定する
+					CVertex myVertex;
+					myVertex = vec[mpVertexIndex[j * 3]];
+					myVertex.mNormal = mpNormal[j * 3];
+					vertex.push_back(myVertex);
+					myVertex = vec[mpVertexIndex[j * 3 + 1]];
+					myVertex.mNormal = mpNormal[j * 3 + 1];
+					vertex.push_back(myVertex);
+					myVertex = vec[mpVertexIndex[j * 3 + 2]];
+					myVertex.mNormal = mpNormal[j * 3 + 2];
+					vertex.push_back(myVertex);
+					k += 3;
+				}
+			}
+			//マテリアル毎の頂点数を追加する
+			mMaterial[i]->VertexNum(k - w);
+			//マテリアルを追加する
+			mMeshShader.Material().push_back(mMaterial[i]);
+			mMeshShader.MaterialVertexCount().push_back(k - w);
+		}
+		//
+		mMeshShader.BindBuffer(vertex);
+		vertex.clear();
+
+		//配列解放
+		delete[] vec;
+	}
 }
 
 void CMesh::CreateVertexBuffer()
@@ -595,7 +695,7 @@ void CMesh::CreateVertexBuffer()
 				for (int m = 0; m < 4; m++) {
 					if (vec[idx].mBoneIndex[m] == 0) {
 						vec[idx].mBoneIndex[m] =
-							(float)mSkinWeights[k]->mFrameIndex;
+							mSkinWeights[k]->mFrameIndex;
 						vec[idx].mBoneWeight[m] =
 							mSkinWeights[k]->mpWeight[l];
 						break;
@@ -620,7 +720,7 @@ void CMesh::CreateVertexBuffer()
 			}
 			//マテリアル毎の頂点数を追加する
 			mMaterialVertexCount.push_back(k - w);
-			//mMaterial[i]->VertexNum(k - w);
+			mMaterial[i]->VertexNum(k - w);
 		}
 		//頂点バッファの作成
 		glGenBuffers(1, &mMyVertexBufferId);
@@ -703,7 +803,7 @@ void CMesh::SetSkinWeightFrameIndex(CModelX* model)
 		//フレーム名のフレームを取得する
 		CModelXFrame* frame = model->FindFrame(mSkinWeights[i]->mpFrameName);
 		//フレーム番号を設定する
-		mSkinWeights[i]->mFrameIndex = (int)frame->Index();
+		mSkinWeights[i]->mFrameIndex = frame->Index();
 	}
 }
 
@@ -818,9 +918,9 @@ void CMesh::Init(CModelX* model) {
 			//法線のデータを配列に取り込む
 			CVector* pNormal = new CVector[mNormalNum];
 			for (int i = 0; i < mNormalNum; i++) {
-				pNormal[i].X((float)atof(model->GetToken()));
-				pNormal[i].Y((float)atof(model->GetToken()));
-				pNormal[i].Z((float)atof(model->GetToken()));
+				pNormal[i].X(atof(model->GetToken()));
+				pNormal[i].Y(atof(model->GetToken()));
+				pNormal[i].Z(atof(model->GetToken()));
 			}
 			//法線数=面数×３
 			mNormalNum = atoi(model->GetToken()) * 3; //FaceNum
@@ -881,7 +981,7 @@ void CMesh::Init(CModelX* model) {
 			//テクスチャ座標のデータを配列に取り込む
 			mpTextureCoords = new float[textureCoordsNum];
 			for (int i = 0; i < textureCoordsNum; i++) {
-				mpTextureCoords[i] = (float)atof(model->GetToken());
+				mpTextureCoords[i] = atof(model->GetToken());
 			}
 			model->GetToken();	// }
 		}
@@ -916,6 +1016,11 @@ void CMesh::Init(CModelX* model) {
 
 }
 
+const GLuint CMesh::VertexBufferId()
+{
+	return mMyVertexBufferId;
+}
+
 /*
 CSkinWeights
 スキンウェイトの読み込み
@@ -945,11 +1050,11 @@ CSkinWeights::CSkinWeights(CModelX* model)
 			mpIndex[i] = atoi(model->GetToken());
 		//頂点ウェイト取得
 		for (int i = 0; i < mIndexNum; i++)
-			mpWeight[i] = (float)atof(model->GetToken());
+			mpWeight[i] = atof(model->GetToken());
 	}
 	//オフセット行列取得
 	for (int i = 0; i < 16; i++) {
-		mOffset.M()[i] = (float)atof(model->GetToken());
+		mOffset.M()[i] = atof(model->GetToken());
 	}
 	model->GetToken();	// }
 
@@ -1130,7 +1235,7 @@ CAnimation::CAnimation(CModelX* model)
 	mpFrameName = new char[strlen(model->Token()) + 1];
 	strcpy(mpFrameName, model->Token());
 	mFrameIndex =
-		(int)model->FindFrame(model->Token())->Index();
+		model->FindFrame(model->Token())->Index();
 	model->GetToken(); // }
 
 	//キーの配列を保存しておく配列
@@ -1156,13 +1261,13 @@ CAnimation::CAnimation(CModelX* model)
 				//時間数分繰り返す
 				for (int i = 0; i < mKeyNum; i++) {
 					//時間取得
-					time[type][i] = (float)atof(model->GetToken());
+					time[type][i] = atof(model->GetToken());
 					model->GetToken(); // 4を読み飛ばし
 					//w,x,y,zを取得
-					float w = (float)atof(model->GetToken());
-					float x = (float)atof(model->GetToken());
-					float y = (float)atof(model->GetToken());
-					float z = (float)atof(model->GetToken());
+					float w = atof(model->GetToken());
+					float x = atof(model->GetToken());
+					float y = atof(model->GetToken());
+					float z = atof(model->GetToken());
 					//クォータニオンから回転行列に変換
 					key[type][i].Quaternion(x, y, z, w);
 				}
@@ -1171,11 +1276,11 @@ CAnimation::CAnimation(CModelX* model)
 				key[type] = new CMatrix[mKeyNum];
 				time[type] = new float[mKeyNum];
 				for (int i = 0; i < mKeyNum; i++) {
-					time[type][i] = (float)atof(model->GetToken());
+					time[type][i] = atof(model->GetToken());
 					model->GetToken(); // 3
-					float x = (float)atof(model->GetToken());
-					float y = (float)atof(model->GetToken());
-					float z = (float)atof(model->GetToken());
+					float x = atof(model->GetToken());
+					float y = atof(model->GetToken());
+					float z = atof(model->GetToken());
 					key[type][i].Scale(x, y, z);
 				}
 				break;
@@ -1183,21 +1288,21 @@ CAnimation::CAnimation(CModelX* model)
 				key[type] = new CMatrix[mKeyNum];
 				time[type] = new float[mKeyNum];
 				for (int i = 0; i < mKeyNum; i++) {
-					time[type][i] = (float)atof(model->GetToken());
+					time[type][i] = atof(model->GetToken());
 					model->GetToken(); // 3
-					float x = (float)atof(model->GetToken());
-					float y = (float)atof(model->GetToken());
-					float z = (float)atof(model->GetToken());
+					float x = atof(model->GetToken());
+					float y = atof(model->GetToken());
+					float z = atof(model->GetToken());
 					key[type][i].Translate(x, y, z);
 				}
 				break;
 			case 4: //行列データを取得
 				mpKey = new CAnimationKey[mKeyNum];
 				for (int i = 0; i < mKeyNum; i++) {
-					mpKey[i].mTime = (float)atof(model->GetToken()); // Time
+					mpKey[i].mTime = atof(model->GetToken()); // Time
 					model->GetToken(); // 16
 					for (int j = 0; j < 16; j++) {
-						mpKey[i].mMatrix.M()[j] = (float)atof(model->GetToken());
+						mpKey[i].mMatrix.M()[j] = atof(model->GetToken());
 					}
 				}
 				break;

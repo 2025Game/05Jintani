@@ -1,11 +1,14 @@
 #ifndef CMODELX_H	//インクルードガード
 #define CMODELX_H
+#include "CSkinMeshShader.h"
 #include <vector>	//vectorクラスのインクルード（動的配列）
 #include "CMatrix.h"	//マトリクスクラスのインクルード
 #include "CVector.h"
 #include "CMyShader.h" //シェーダーのインクルード
 #include "CShadowShader.h"
-//#include <memory>		//smart pointer
+#include "CShaderPointLight.h"
+
+#include <memory>		//smart pointer
 
 class CModelX;		// CModelXクラスの宣言
 class CModelXFrame;	// CModelXFrameクラスの宣言
@@ -119,6 +122,11 @@ class CMesh {
 	friend CShadowShader;
 	friend CColliderMesh;
 public:
+	//
+	CSkinMeshShader& MeshShader() { return mMeshShader; }
+	//シェーダーの作成
+	void CreateMeshShader(size_t frameSize, CMatrix* skinningMatrix);
+
 	//頂点バッファの作成
 	void CreateVertexBuffer();
 
@@ -135,7 +143,26 @@ public:
 	~CMesh();
 	//読み込み処理
 	void Init(CModelX* model);
+
+	const GLuint VertexBufferId();
+	std::vector<CMaterial*>& Material()
+	{
+		return mMaterial;
+	}
+
+	const std::vector<int>& MaterialVertexCount()
+	{
+		return mMaterialVertexCount;
+	}
+
+	const std::vector<CSkinWeights*>& SkinWeights()
+	{
+		return mSkinWeights;
+	}
+
 private:
+	CSkinMeshShader mMeshShader;  //メッシュシェーダー
+
 	//マテリアル毎の面数
 	std::vector<int> mMaterialVertexCount;
 	//頂点バッファ識別子
@@ -170,12 +197,12 @@ class CModelXFrame {
 	friend CShadowShader;
 	friend CColliderModelX;
 public:
-	char* Name() { return mpName; }
+	char* Name(){ return mpName; }
 	CModelXFrame();
 	const CMatrix& CombinedMatrix();
 	//合成行列の作成
 	void AnimateCombined(CMatrix* parent);
-	size_t Index();
+	int Index();
 	void Render();
 	//コンストラクタ
 	CModelXFrame(CModelX* model);
@@ -187,7 +214,7 @@ private:
 	std::vector<CModelXFrame*> mChild;  //子フレームの配列
 	CMatrix mTransformMatrix;  //変換行列
 	char* mpName;   //フレーム名前
-	size_t mIndex;  //フレーム番号
+	int mIndex;  //フレーム番号
 };
 
 /*
@@ -246,10 +273,14 @@ public:
 	//単語の取り出し
 	char* GetToken();
 
+	CMatrix* SkinningMatrix() { return mpSkinningMatrix; }
+	const std::vector<CModelXFrame*>& Frame() { return mFrame; }
+
 private:
 	//シェーダー用スキンマトリックス
 	CMatrix* mpSkinningMatrix;
-	CMyShader mShader; //シェーダーのインスタンス
+//	CMyShader mShader; //シェーダーのインスタンス
+	CShaderPointLight mShader; //シェーダーのインスタンス
 	//CShadowShader mShader; //シェーダーのインスタンス
 	//std::unique_ptr<CShadowShader> mpShader;
 

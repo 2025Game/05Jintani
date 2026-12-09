@@ -43,6 +43,9 @@ public:
 	void Name(char* name);
 	//mDiffuse”z—ñ‚ÌŽæ“¾
 	float* Diffuse();
+	float* Specular() { return mSpecular; }
+	float* Emissive() { return mEmissive; }
+	float Power() { return mPower; }
 private:
 	float mPower;
 	float mSpecular[3];

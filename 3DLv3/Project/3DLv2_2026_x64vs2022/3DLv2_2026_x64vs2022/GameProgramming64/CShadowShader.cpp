@@ -25,7 +25,7 @@ void CShadowShader::Render(const CModelX* model, const CMesh* mesh, const CMatri
 			= mesh->mSkinWeights[i]->mOffset * pCombinedMatrix[mesh->mSkinWeights[i]->mFrameIndex];
 	}
 
-	Render330(mesh, model->mpSkinningMatrix, (int)model->mFrame.size());
+	Render330(mesh, model->mpSkinningMatrix, model->mFrame.size());
 }
 
 void CShadowShader::Render330(
@@ -55,8 +55,11 @@ void CShadowShader::Render330(
 	glGetFloatv(GL_MODELVIEW_MATRIX, modelview.M());
 	/* 現在の透視変換行列を保存しておく */
 	glGetFloatv(GL_PROJECTION_MATRIX, projection.M());
-	MatrixLocation = glGetUniformLocation(GetProgram(), "MVP");
-	glUniformMatrix4fv(MatrixLocation, 1, GL_FALSE, (modelview * projection).M());
+	glUniformMatrix4fv(glGetUniformLocation(GetProgram(), "ModelView"), 1, GL_FALSE, modelview.M());
+	glUniformMatrix4fv(glGetUniformLocation(GetProgram(), "Projection"), 1, GL_FALSE, projection.M());
+
+//	MatrixLocation = glGetUniformLocation(GetProgram(), "MVP");
+//	glUniformMatrix4fv(MatrixLocation, 1, GL_FALSE, (modelview * projection).M());
 
 	MatrixLocation = glGetUniformLocation(GetProgram(), "TextureMatrix1");
 	glUniformMatrix4fv(MatrixLocation, 1, GL_FALSE, CShadowMap::msDepthTextureMatrix.M());
@@ -74,7 +77,7 @@ void CShadowShader::Render330(
 	const int WINDEX_LOC = 4;
 
 	//頂点座標の位置を設定
-	intptr_t idx = 0;
+	int idx = 0;
 	glEnableVertexAttribArray(POSITION_LOC);
 	glVertexAttribPointer(POSITION_LOC, 3, GL_FLOAT, GL_TRUE, sizeof(CVertex), (void*)idx);
 
@@ -123,3 +126,102 @@ void CShadowShader::Render330(
 	Disable();
 }
 
+
+void CShadowShader::Render(CSkinMeshShader* ms)
+{
+	//シェーダーを有効にする
+	Enable();
+
+	//スキンメッシュの行列配列を設定する
+	for (size_t i = 0; i < ms->FrameSize(); i++) {
+		ms->Transform()[i] = ms->SkinOffset()[i] * ms->Combined()[i];
+	}
+
+	/*
+	ライト設定
+	*/
+	CVector vec(100.0f, 700.0f, -300.0f), ambient(0.9f, 0.9f, 0.9f), diffuse(1.0f, 1.0f, 1.0f);
+	//	vec = (CVector() - vec).Normalize();
+	vec = vec.Normalize();
+	int lightId = glGetUniformLocation(GetProgram(), "lightVec");  //ライトの向きを設定
+	glUniform3fv(lightId, 1, (float*)&vec);
+	glUniform3fv(glGetUniformLocation(GetProgram(), "lightAmbientColor"), 1, (float*)&ambient);
+	glUniform3fv(glGetUniformLocation(GetProgram(), "lightDiffuseColor"), 1, (float*)&diffuse);
+	//スキンメッシュ行列設定
+	int MatrixLocation = glGetUniformLocation(GetProgram(), "Transforms");
+	glUniformMatrix4fv(MatrixLocation, ms->FrameSize(), GL_FALSE, ms->Transform().get()->M());
+
+	CMatrix modelview, projection;
+	glGetFloatv(GL_MODELVIEW_MATRIX, modelview.M());
+	/* 現在の透視変換行列を保存しておく */
+	glGetFloatv(GL_PROJECTION_MATRIX, projection.M());
+	glUniformMatrix4fv(glGetUniformLocation(GetProgram(), "ModelView"), 1, GL_FALSE, modelview.M());
+	glUniformMatrix4fv(glGetUniformLocation(GetProgram(), "Projection"), 1, GL_FALSE, projection.M());
+
+	//	MatrixLocation = glGetUniformLocation(GetProgram(), "MVP");
+	//	glUniformMatrix4fv(MatrixLocation, 1, GL_FALSE, (modelview * projection).M());
+
+	MatrixLocation = glGetUniformLocation(GetProgram(), "TextureMatrix1");
+	glUniformMatrix4fv(MatrixLocation, 1, GL_FALSE, CShadowMap::msDepthTextureMatrix.M());
+
+	/* テクスチャユニット1を指定する */
+	glUniform1i(glGetUniformLocation(GetProgram(), "DepthTexture"), 1);
+
+	//頂点バッファをバインドする
+	glBindBuffer(GL_ARRAY_BUFFER, ms->VertexBufferId());
+
+	const int POSITION_LOC = 0;
+	const int NORMAL_LOC = 1;
+	const int TEXCOORD_LOC = 2;
+	const int WEIGHT_LOC = 3;
+	const int WINDEX_LOC = 4;
+
+	//頂点座標の位置を設定
+	int idx = 0;
+	glEnableVertexAttribArray(POSITION_LOC);
+	glVertexAttribPointer(POSITION_LOC, 3, GL_FLOAT, GL_TRUE, sizeof(CVertex), (void*)idx);
+
+	//法線ベクトルの位置を設定
+	idx += sizeof(CVector);
+	glEnableVertexAttribArray(NORMAL_LOC);
+	glVertexAttribPointer(NORMAL_LOC, 3, GL_FLOAT, GL_TRUE, sizeof(CVertex), (void*)idx);
+
+	//テクスチャマッピングデータの位置を設定
+	idx += sizeof(CVector);
+	glEnableVertexAttribArray(TEXCOORD_LOC);
+	glVertexAttribPointer(TEXCOORD_LOC, 2, GL_FLOAT, GL_TRUE, sizeof(CVertex), (void*)idx);
+
+	//スキンウェイトデータの位置を設定
+	idx += sizeof(CVector);
+	glEnableVertexAttribArray(WEIGHT_LOC);
+	glVertexAttribPointer(WEIGHT_LOC, 4, GL_FLOAT, GL_TRUE, sizeof(CVertex), (void*)idx);
+	//スキンウェイトのインデックスデータの位置を設定
+	idx += sizeof(float) * 4;
+	glEnableVertexAttribArray(WINDEX_LOC);
+	glVertexAttribPointer(WINDEX_LOC, 4, GL_FLOAT, GL_FALSE, sizeof(CVertex), (void*)idx);
+
+	//マテリアル毎に頂点を描画します
+	int k = 0;
+	for (size_t i = 0; i < ms->Material().size(); i++) {
+		//マテリアルの値をシェーダーに設定
+		SetShader(ms->Material()[i]);
+		//三角形描画、開始頂点番号、描画に使用する頂点数
+		glDrawArrays(GL_TRIANGLES, k, ms->MaterialVertexCount()[i]);	//DrawArrays:VertexIndexなし
+		//開始位置計算
+		k += ms->MaterialVertexCount()[i];
+		//マテリアルの解除
+		ms->Material()[i]->Disabled();
+	}
+
+	//無効にする
+	glDisableVertexAttribArray(WINDEX_LOC);
+	glDisableVertexAttribArray(WEIGHT_LOC);
+	glDisableVertexAttribArray(TEXCOORD_LOC);
+	glDisableVertexAttribArray(NORMAL_LOC);
+	glDisableVertexAttribArray(POSITION_LOC);
+
+	//頂点バッファのバインド解除
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	//シェーダーを無効にする
+	Disable();
+}

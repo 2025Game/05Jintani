@@ -11,6 +11,7 @@
 
 #include "CModelX.h"
 #include "CShadowShader.h"
+#include "CShaderPointLight.h"
 
 /*
 モデルクラス
@@ -34,7 +35,8 @@ public:
 
 private:
 	//std::unique_ptr<CShadowShader> mpShader; //シェーダー
-	CShadowShader mShader; //シェーダーのインスタンス
+	//CShadowShader mShader; //シェーダーのインスタンス
+	CShaderPointLight mShader; //シェーダーのインスタンス
 
 	//頂点の配列
 	CVertex* mpVertexes;

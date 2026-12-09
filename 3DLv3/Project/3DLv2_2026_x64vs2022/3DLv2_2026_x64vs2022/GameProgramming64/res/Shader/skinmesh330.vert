@@ -1,0 +1,35 @@
+#version 330 core
+
+uniform mat4 Transforms[128];	//スキニング行列
+
+layout(location = 0) in vec3 aPosition;
+layout(location = 1) in vec3 aNormal;
+layout(location = 2) in vec2 aTexCoord;
+layout(location = 3) in vec4 weights;
+layout(location = 4) in vec4 indices;
+
+uniform mat4 ModelView; //モデルビュー行列
+uniform mat4 Projection; //プロジェクション行列
+
+// 出力
+//フラグメントシェーダーに渡す変数
+out vec3 FragPos; //モデルビュー座標
+out vec3 Normal;//法線ベクトル
+//フラグメントシェーダに渡すテクスチャ座標
+out vec2 TexCoord0;	//テクスチャ
+
+void main(void)
+{
+    mat4 comb = mat4(0);
+	comb += Transforms[int(indices.x)] * weights.x;
+	comb += Transforms[int(indices.y)] * weights.y;
+	comb += Transforms[int(indices.z)] * weights.z;
+	comb += Transforms[int(indices.w)] * weights.w;
+
+	//座標、法線、テクスチャ座標を求める
+	FragPos = vec3(comb * vec4(aPosition,1));
+    Normal = normalize(mat3(comb) * aNormal);
+	TexCoord0 = aTexCoord;
+
+	gl_Position = Projection * ModelView * vec4(FragPos,1);
+}

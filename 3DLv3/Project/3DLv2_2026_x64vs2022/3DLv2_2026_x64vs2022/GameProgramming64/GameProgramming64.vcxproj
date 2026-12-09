@@ -52,10 +52,12 @@
     <ClCompile Include="CPlayerJump.cpp" />
     <ClCompile Include="CPlayerWalk.cpp" />
     <ClCompile Include="CPoint.cpp" />
+    <ClCompile Include="CShaderPointLight.cpp" />
     <ClCompile Include="CRectangle.cpp" />
     <ClCompile Include="CShader.cpp" />
     <ClCompile Include="CShadowMap.cpp" />
     <ClCompile Include="CShadowShader.cpp" />
+    <ClCompile Include="CSkinMeshShader.cpp" />
     <ClCompile Include="CSound.cpp" />
     <ClCompile Include="CTaskManager.cpp" />
     <ClCompile Include="CTestScene.cpp" />
@@ -105,10 +107,12 @@
     <ClInclude Include="CPlayerJump.h" />
     <ClInclude Include="CPlayerWalk.h" />
     <ClInclude Include="CPoint.h" />
+    <ClInclude Include="CShaderPointLight.h" />
     <ClInclude Include="CRectangle.h" />
     <ClInclude Include="CShader.h" />
     <ClInclude Include="CShadowMap.h" />
     <ClInclude Include="CShadowShader.h" />
+    <ClInclude Include="CSkinMeshShader.h" />
     <ClInclude Include="CSound.h" />
     <ClInclude Include="CState.h" />
     <ClInclude Include="CTask.h" />

@@ -201,6 +201,12 @@
     <ClCompile Include="CTreeManager.cpp">
       <Filter>ソース ファイル\BaseSystem\Task</Filter>
     </ClCompile>
+    <ClCompile Include="CShaderPointLight.cpp">
+      <Filter>ソース ファイル\BaseSystem\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="CSkinMeshShader.cpp">
+      <Filter>ソース ファイル\BaseSystem\Model</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -370,6 +376,12 @@
     </ClInclude>
     <ClInclude Include="CTreeManager.h">
       <Filter>ソース ファイル\BaseSystem\Task</Filter>
+    </ClInclude>
+    <ClInclude Include="CShaderPointLight.h">
+      <Filter>ソース ファイル\BaseSystem\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="CSkinMeshShader.h">
+      <Filter>ソース ファイル\BaseSystem\Model</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

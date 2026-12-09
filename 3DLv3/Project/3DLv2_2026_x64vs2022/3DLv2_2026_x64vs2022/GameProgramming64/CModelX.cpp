@@ -382,8 +382,8 @@ void CModelX::Load(const char* file) {
 	//頂点バッファの作成
 	for (size_t i = 0; i < mFrame.size(); i++) {
 		if (mFrame[i]->mpMesh != nullptr) {
-			mFrame[i]->mpMesh->CreateVertexBuffer();
-			mFrame[i]->mpMesh->CreateMeshShader(mFrame.size(), mpSkinningMatrix);
+//			mFrame[i]->mpMesh->CreateVertexBuffer();
+			mFrame[i]->mpMesh->CreateMeshShader(mFrame.size());
 //			mFrame[i]->mpMesh->MeshShader().Init(&mShader, , mpSkinningMatrix,mFrame.size());
 		}
 	}
@@ -581,12 +581,13 @@ CModelXFrame::~CModelXFrame()
 		delete mpMesh;
 }
 
-void CMesh::CreateMeshShader(size_t frameSize, CMatrix* skinningMatrix)
+void CMesh::CreateMeshShader(size_t frameSize)
 {
 	//メッシュ毎に一回作成すればよい
 	if (mMeshShader.VertexBufferId() > 0)
 		return;
 	if (mVertexNum > 0) {
+		CreateVertexBuffer();
 		mMeshShader.FrameSize(frameSize);
 //		mMeshShader.SkinOffset(frameSize);// = std::make_unique<CMatrix[]>(frameSize);
 //		mMeshShader.Transform(frameSize);// = std::make_unique<CMatrix[]>(frameSize);

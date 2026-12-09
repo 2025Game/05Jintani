@@ -125,7 +125,7 @@ public:
 	//
 	CSkinMeshShader& MeshShader() { return mMeshShader; }
 	//シェーダーの作成
-	void CreateMeshShader(size_t frameSize, CMatrix* skinningMatrix);
+	void CreateMeshShader(size_t frameSize);
 
 	//頂点バッファの作成
 	void CreateVertexBuffer();

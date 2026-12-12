@@ -37,7 +37,7 @@ void CTriangle::UV(const CVector& v0, const CVector& v1, const CVector& v2)
 }
 
 
-int CTriangle::MaterialIdx()
+int CTriangle::MaterialIdx() const 
 {
 	return mMaterialIdx;
 }

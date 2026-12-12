@@ -53,6 +53,7 @@
     <ClCompile Include="CPlayerJump.cpp" />
     <ClCompile Include="CPlayerWalk.cpp" />
     <ClCompile Include="CPoint.cpp" />
+    <ClCompile Include="CShaderMesh.cpp" />
     <ClCompile Include="CShaderPointLight.cpp" />
     <ClCompile Include="CRectangle.cpp" />
     <ClCompile Include="CShader.cpp" />
@@ -109,6 +110,8 @@
     <ClInclude Include="CPlayerJump.h" />
     <ClInclude Include="CPlayerWalk.h" />
     <ClInclude Include="CPoint.h" />
+    <ClInclude Include="CShaderMesh.h" />
+    <ClInclude Include="CShaderObject.h" />
     <ClInclude Include="CShaderPointLight.h" />
     <ClInclude Include="CRectangle.h" />
     <ClInclude Include="CShader.h" />

@@ -12,16 +12,18 @@ CTestScene::CTestScene() : CSceneBase(EScene::eTest)
 }
 
 //背景モデルデータの指定
-//#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.obj", "res\\Classroom\\Classroom.mtl"
-#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.x"
+#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.obj", "res\\Classroom\\Classroom.mtl"
+//#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.x"
 
-class CBackground : public CXCharacter
+//class CBackground : public CXCharacter
+class CBackground : public CCharacter3
 {
 public:
 	void Load() {
 		mBackGround.Load(MODEL_BACKGROUND);
-		Init(&mBackGround);
+//		Init(&mBackGround);
 		//mpModel = &mBackGround;
+		Model(&mBackGround);
 		float mult = 1.0f; //背景モデルの大きさを調整する倍率	
 		Scale(CVector(3.0f, 3.0f, 3.0f));
 		Position(CVector(-15.0f, -1.0f, 10.0f));
@@ -29,8 +31,10 @@ public:
 		mColliderMesh.Set(nullptr, &mMatrix, &mBackGround);
 	}
 private:
-	CModelX mBackGround;	//背景モデル
-	CColliderModelX mColliderMesh; //メッシュコライダ
+//	CModelX mBackGround;	//背景モデル
+//	CColliderModelX mColliderMesh; //メッシュコライダ
+	CModel mBackGround;	//背景モデル
+	CColliderMesh mColliderMesh; //メッシュコライダ
 };
 
 CBackground sBackGround; //背景モデルのインスタンス

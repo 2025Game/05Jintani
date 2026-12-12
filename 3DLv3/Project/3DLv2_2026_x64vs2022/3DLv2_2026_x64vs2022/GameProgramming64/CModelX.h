@@ -114,6 +114,7 @@ private:
 
 class CModel;
 class CColliderMesh;
+class CShaderMesh;
 
 //CMeshƒNƒ‰ƒX‚Ì’è‹`
 class CMesh {
@@ -121,6 +122,7 @@ class CMesh {
 	friend CModel;
 	friend CShadowShader;
 	friend CColliderMesh;
+	//friend CShaderMesh;
 public:
 	//
 	CSkinMeshShader& MeshShader() { return mMeshShader; }

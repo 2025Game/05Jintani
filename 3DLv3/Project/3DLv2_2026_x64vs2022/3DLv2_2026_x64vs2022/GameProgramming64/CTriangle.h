@@ -28,7 +28,7 @@ public:
 	void UV(const CVector& v0, const CVector& v1, const CVector& v2);
 
 	//マテリアル番号の取得
-	int MaterialIdx();
+	int MaterialIdx() const;
 	//マテリアル番号の設定
 	//Material(マテリアル番号)
 	void MaterialIdx(int idx);

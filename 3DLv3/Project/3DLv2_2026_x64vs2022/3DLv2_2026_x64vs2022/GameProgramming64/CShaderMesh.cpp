@@ -1,7 +1,7 @@
+#include "glew.h"
 #include "CShaderMesh.h"
 #include "CModel.h"
 #include "CModelX.h"
-#include "glew.h"
 
 void CShaderMesh::CreateVertexBuffer(CModel* model)
 {

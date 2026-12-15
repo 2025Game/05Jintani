@@ -54,6 +54,7 @@
     <ClCompile Include="CPlayerWalk.cpp" />
     <ClCompile Include="CPoint.cpp" />
     <ClCompile Include="CShaderMesh.cpp" />
+    <ClCompile Include="CShaderObject.cpp" />
     <ClCompile Include="CShaderPointLight.cpp" />
     <ClCompile Include="CRectangle.cpp" />
     <ClCompile Include="CShader.cpp" />

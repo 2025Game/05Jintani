@@ -18,6 +18,7 @@ public:
 	CShaderMesh()
 		: mpShader(nullptr)
 		, mpSkinOffset(nullptr)
+		, mpTransform(nullptr)
 		, mVertexBufferId(0)
 		, mFrameSize(0)
 	{
@@ -26,6 +27,7 @@ public:
 	CShaderMesh(CShader* shader)
 		: mpShader(shader)
 		, mpSkinOffset(nullptr)
+		, mpTransform(nullptr)
 		, mVertexBufferId(0)
 		, mFrameSize(0)
 	{
@@ -48,6 +50,7 @@ public:
 	void FrameSize(int size) {
 		mFrameSize = size;
 		mpSkinOffset = std::make_unique<CMatrix[]>(size);
+		mpTransform = std::make_unique<CMatrix[]>(size);
 	}
 
 	void BindBuffer(const std::vector<CVertex>& vertex);
@@ -55,10 +58,17 @@ public:
 	void CreateVertexBuffer(CModel* model);
 	void CreateVertexBuffer(CMesh* mesh);
 
+	std::unique_ptr<CMatrix[]>& Transform() { return mpTransform; }
+	void Transform(int size)
+	{
+		mpTransform = std::make_unique<CMatrix[]>(size);
+	}
+
 private:
 	CShader* mpShader;	//CShader
 	size_t mFrameSize;	//CModelX
 	std::unique_ptr<CMatrix[]> mpSkinOffset;	//CMesh
+	std::unique_ptr<CMatrix[]> mpTransform;	//CMesh
 	GLuint mVertexBufferId;	//CMesh
 	//ƒ}ƒeƒŠƒAƒ‹
 	std::vector<CMaterial*> mvpMaterial;//CMesh

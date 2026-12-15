@@ -210,6 +210,9 @@ public:
 	CModelXFrame(CModelX* model);
 	//デストラクタ
 	~CModelXFrame();
+
+	CMesh* Mesh() { return mpMesh; }
+
 private:
 	CMatrix mCombinedMatrix;	//合成行列
 	CMesh* mpMesh;	//Meshデータ

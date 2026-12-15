@@ -213,6 +213,9 @@
     <ClCompile Include="CShaderMesh.cpp">
       <Filter>ソース ファイル\BaseSystem\Model</Filter>
     </ClCompile>
+    <ClCompile Include="CShaderObject.cpp">
+      <Filter>ソース ファイル\BaseSystem\Model</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">

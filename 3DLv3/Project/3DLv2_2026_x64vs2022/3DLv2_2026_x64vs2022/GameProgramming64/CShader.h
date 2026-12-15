@@ -3,6 +3,10 @@
 
 #include "glut.h"
 
+class CShaderMesh;
+class CMatrix;
+class CMaterial;
+
 class CShader {
 private:
 	GLuint mProgram;
@@ -19,5 +23,7 @@ public:
 	GLuint GetProgram() {
 		return mProgram;
 	}
+	virtual void Material(CMaterial* material);
+	virtual void Render(CShaderMesh* shaderMesh, CMatrix* Combined);
 };
 #endif

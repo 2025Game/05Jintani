@@ -49,6 +49,9 @@
     <Filter Include="ソース ファイル\Game\Character\Player">
       <UniqueIdentifier>{3c1881cc-5f69-4a9a-b4e8-9e5e8a055048}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\Game\Character\Stage">
+      <UniqueIdentifier>{33c5a728-db09-4e4c-9054-53307a6dfbe1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CApplication.cpp">
@@ -197,6 +200,9 @@
     </ClCompile>
     <ClCompile Include="CInput.cpp">
       <Filter>ソース ファイル\Lib</Filter>
+    </ClCompile>
+    <ClCompile Include="CStage.cpp">
+      <Filter>ソース ファイル\Game\Character\Stage</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -361,6 +367,9 @@
     </ClInclude>
     <ClInclude Include="CInput.h">
       <Filter>ソース ファイル\Lib</Filter>
+    </ClInclude>
+    <ClInclude Include="CStage.h">
+      <Filter>ソース ファイル\Game\Character\Stage</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

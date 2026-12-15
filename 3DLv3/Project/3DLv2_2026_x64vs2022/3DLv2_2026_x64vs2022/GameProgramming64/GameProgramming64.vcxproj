@@ -57,6 +57,7 @@
     <ClCompile Include="CShadowMap.cpp" />
     <ClCompile Include="CShadowShader.cpp" />
     <ClCompile Include="CSound.cpp" />
+    <ClCompile Include="CStage.cpp" />
     <ClCompile Include="CTaskManager.cpp" />
     <ClCompile Include="CTestScene.cpp" />
     <ClCompile Include="CTexture.cpp" />
@@ -109,6 +110,7 @@
     <ClInclude Include="CShadowMap.h" />
     <ClInclude Include="CShadowShader.h" />
     <ClInclude Include="CSound.h" />
+    <ClInclude Include="CStage.h" />
     <ClInclude Include="CState.h" />
     <ClInclude Include="CTask.h" />
     <ClInclude Include="CTaskManager.h" />

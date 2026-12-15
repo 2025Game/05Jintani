@@ -88,7 +88,7 @@ CXPlayer::CXPlayer()
 	: mColliderCapsule(this, &mMatrix, CVector(0.0f, 3.5f, 0.0f), CVector(0.0f, 0.0f, 0.0f), 0.5f)
 {
 	//スポーン位置
-	mPosition = CVector(-20.0f, 5.0f, 10.0f);
+	mPosition = CVector(4.0f, 5.0f, 0.0f);
 
 	//待機状態の作成
 	mpIdle = std::make_unique<CPlayerIdle>();

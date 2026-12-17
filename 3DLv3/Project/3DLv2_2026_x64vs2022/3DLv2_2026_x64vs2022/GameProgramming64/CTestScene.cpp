@@ -12,7 +12,8 @@ CTestScene::CTestScene() : CSceneBase(EScene::eTest)
 }
 
 //背景モデルデータの指定
-#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.obj", "res\\Classroom\\Classroom.mtl"
+//#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.obj", "res\\Classroom\\Classroom.mtl"
+#define MODEL_BACKGROUND  "res\\Classroom\\model.obj", "res\\Classroom\\model.mtl"
 //#define MODEL_BACKGROUND  "res\\Classroom\\Classroom.x"
 
 //class CBackground : public CXCharacter

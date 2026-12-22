@@ -12,6 +12,12 @@ class CMatrix;
 class CModel;
 class CModelX;
 
+//
+//			CShaderObject
+//				| Combined
+//	CShader -> CShaderMesh <- CModel/CModelX -> CMesh -> CVertex
+//	|Render		| SkinOffset, Transform
+//
 class CShaderObject
 {
 public:
